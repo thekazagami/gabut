@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD Modern App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Next-gen CRUD</p>
+          <h1>Product Manager</h1>
+          <p class="subtitle">Single-page CRUD app dengan desain modern, motion halus, dan data persisten via Local Storage API.</p>
+        </div>
+        <button id="theme-toggle" class="ghost-btn" aria-label="Ganti tema">🌙</button>
+      </header>
+
+      <section class="card form-card">
+        <h2 id="form-title">Tambah Produk</h2>
+        <form id="product-form" autocomplete="off">
+          <input type="hidden" id="product-id" />
+          <div class="grid">
+            <label>
+              Nama Produk
+              <input id="name" required placeholder="Contoh: Mechanical Keyboard" />
+            </label>
+            <label>
+              Kategori
+              <input id="category" required placeholder="Contoh: Peripheral" />
+            </label>
+            <label>
+              Harga (Rp)
+              <input id="price" type="number" min="0" required placeholder="1500000" />
+            </label>
+            <label>
+              Stok
+              <input id="stock" type="number" min="0" required placeholder="12" />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary-btn">Simpan</button>
+            <button type="button" id="cancel-edit" class="ghost-btn" hidden>Batal Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-toolbar">
+          <h2>Daftar Produk</h2>
+          <input id="search" placeholder="Cari nama / kategori..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="product-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="row-template">
+      <tr>
+        <td data-name></td>
+        <td data-category></td>
+        <td data-price></td>
+        <td data-stock></td>
+        <td>
+          <button class="mini edit-btn">Edit</button>
+          <button class="mini danger delete-btn">Hapus</button>
+        </td>
+      </tr>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
